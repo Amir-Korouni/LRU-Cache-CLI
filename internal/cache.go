@@ -83,3 +83,19 @@ func (c *Cache) Clear() {
     c.List.Tail = nil
     c.Len.len = 0 
 }
+
+type CacheStats struct {
+    Capacity       int
+    CurrentSize    int
+    AvailableSpace int
+}
+
+func (c *Cache) State() CacheStats {
+    currentSize := len(c.Items)
+
+    return CacheStats{
+        Capacity:       c.Capacity,
+        CurrentSize:    currentSize,
+        AvailableSpace: c.Capacity - currentSize,
+    }
+}
